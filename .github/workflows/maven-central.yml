@@ -12,8 +12,6 @@ jobs:
   # Validates the wrapper, then signs and publishes with no tests and no cache, in the environment "maven-central"
   publish:
     uses: BIBSYSDEV/nva-github-workflows/.github/workflows/maven-central.yml@v2
-    with:
-      gradle_tasks: signMavenJavaPublication publishToSonatype closeAndReleaseSonatypeStagingRepository
     secrets:
       OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
       OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
