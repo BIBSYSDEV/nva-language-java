@@ -11,7 +11,7 @@ permissions:
 jobs:
   # Validates the wrapper, then signs and publishes with no tests and no cache, in the environment "maven-central"
   publish:
-    uses: BIBSYSDEV/nva-github-workflows/.github/workflows/maven-central.yml@v2
+    uses: BIBSYSDEV/nva-github-workflows/.github/workflows/maven-central.yml@046a9bd3ac249faf539574ce2843986d9d9ba8ba # v2.0.2
     secrets:
       OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
       OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
