@@ -11,9 +11,18 @@ permissions:
 jobs:
   # Validates the wrapper, then signs and publishes with no tests and no cache, in the environment "maven-central"
   publish:
-    uses: BIBSYSDEV/nva-github-workflows/.github/workflows/maven-central.yml@8059678bdb30ec52fc10b743c539c2fb4fe7c810 # v2.0.3
+    uses: BIBSYSDEV/nva-github-workflows/.github/workflows/maven-central.yml@01b9e5c9380dc59c5f173a30885ec7ef6f7c894d # v2.1.0
     secrets:
       OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
       OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
       SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
       SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+
+  release:
+    needs: publish
+    if: needs.publish.outputs.already_published != 'true'
+    permissions:
+      contents: write # To create the tag and the release
+    uses: BIBSYSDEV/nva-github-workflows/.github/workflows/github-release.yml@01b9e5c9380dc59c5f173a30885ec7ef6f7c894d # v2.1.0
+    with:
+      version: ${{ needs.publish.outputs.version }}
